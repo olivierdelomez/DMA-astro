@@ -2,6 +2,31 @@ export const results2026 = {
     year: 2026,
     results: [
         {
+            title: `La Cour administrative d'appel de Bordeaux annule le projet de centrale hydroélectrique du gave du Gabarret (Bedous-Aydius) en vallée d'Aspe.`,
+            link: 'https://opendata.justice-administrative.fr/recherche/shareFile/CAA33/DCA_26BX00231_20261109',
+            date: "9 novembre"
+        },
+        {
+            title: `La Cour administrative d'appel de Bordeaux confirme l'annulation de la pêche de la lamproie marine, et l'usage des nasses à lamproies et des filets dérivants en Gironde.`,
+            link: 'https://opendata.justice-administrative.fr/recherche/shareFile/CAA33/DCA_24BX01769_20261103',
+            date: "3 novembre"
+        },
+        {
+            title: `La Cour administrative d'appel de Bordeaux annule les filets dérivants dans l'Adour. Le cahier des charges pour la pêche dans l'Adour est annulé en tant qu'il ne précise pas que les filets « mobiles » de type « araignée » ou « tramail » qu'il autorise, sont nécessairement fixes.`,
+            link: 'https://opendata.justice-administrative.fr/recherche/shareFile/CAA33/DCA_24BX03079_20261103',
+            date: "3 novembre"
+        },
+        {
+            title: `Apron du Rhône : le Conseil d'État annule le refus implicite de la ministre de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche et l'enjoint d'interdire, pour l'espèce Apron du Rhône (Zingel asper), toute forme de capture ou de mise à mort intentionnelle de spécimens dans la nature, la perturbation intentionnelle de spécimens ainsi que la détention, le transport, le commerce ou l'échange et l'offre aux fins de vente ou d'échange de spécimens prélevés dans la nature et d'instaurer un système de contrôle des captures et mises à mort accidentelles dans un délai de six mois à compter de la notification de la présente décision.`,
+            link: 'https://opendata.justice-administrative.fr/recherche/shareFile/CE/DCE_501805_20261012',
+            date: "12 octobre"
+        },
+        {
+            title: `Anguille : le Conseil d'État annule le refus implicite de la ministre de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche et l'enjoint de prendre, dans un délai de six mois, les arrêtés mentionnés par les articles R436-64 et R436-65-8 du code de l'environnement.`,
+            link: 'https://opendata.justice-administrative.fr/recherche/shareFile/CE/DCE_504188_2026101',
+            date: "12 octobre"
+        },
+        {
             title: `Le tribunal administratif de Paris enjoint l'État à réparer le préjudice lié aux mortalités des dauphins et à prendre les mesures réglementaires pour que les mortalités ne dépassent pas 809 dauphins communs, 22 marsouins communs et 33 grands dauphins dès le prochain hiver 2026-2027`,
             link: 'https://opendata.justice-administrative.fr/recherche/shareFile/TA75/DTA_2309777_20260625',
             date: "25 juin 2026"
