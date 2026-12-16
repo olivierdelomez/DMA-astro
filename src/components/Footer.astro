@@ -15,7 +15,7 @@ import instagramIcon from "../assets/instagram.svg";
     background-size: contain;
     background-repeat: no-repeat;
     background-origin: border-box;
-    height: 253px; /* magic number from image height */
+    min-height: 253px; /* magic number from image height */
     color: black;
     place-self: normal;
   }
@@ -26,6 +26,7 @@ import instagramIcon from "../assets/instagram.svg";
     flex-direction: column;
     gap: 1rem;
     align-items: center;
+    width: 100%;
   }
   ul {
     margin: 0;
@@ -43,6 +44,34 @@ import instagramIcon from "../assets/instagram.svg";
     background-color: white;
     padding: 1px;
   }
+  .link-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+  }
+  .link-columns > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .link-columns h2 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.25rem;
+  }
+  .link-columns ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .link-columns ul > li {
+    display: block;
+    padding: 0;
+  }
 </style>
 <footer>
   <div>
@@ -59,6 +88,29 @@ import instagramIcon from "../assets/instagram.svg";
           </a>
         </li>
       </ul>
+    </div>
+    <div class="link-columns">
+      <div>
+        <h2>L'association</h2>
+        <ul>
+          <li><a class="text" href="/equipe">Équipe</a></li>
+          <li><a class="text" href="/objectifs">Objectifs</a></li>
+          <li><a class="text" href="/histoire">Histoire</a></li>
+          <li><a class="text" href="/rapports-activites">Rapports d'activités</a></li>
+          <li><a class="text" href="/bilans-comptables">Bilans comptables</a></li>
+          <li><a class="text" href="/statuts">Statuts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Nos actions</h2>
+        <ul>
+          <li><a class="text" href="/historique">Historique</a></li>
+          <li><a class="text" href="/donnees-environnementales">Données environnementales</a></li>
+          <li><a class="text" href="/especes-defendues">Espèces défendues</a></li>
+          <li><a class="text" href="/engins">Engins combattus</a></li>
+          <li><a class="text" href="/ressources/livres">Livres</a></li>
+        </ul>
+      </div>
     </div>
     <div class="text">Defense des Milieux Aquatiques - France</div>
     <div>
