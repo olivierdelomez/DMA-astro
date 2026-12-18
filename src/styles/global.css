@@ -36,6 +36,8 @@
 
 :root {
   --dma-blue: #0d4ab2;
+  --dma-navy: #0b1f3f;
+  --dma-coral: #f26d5f;
   --highlight-color: #ff7528;
   --background-grey: rgb(237, 242, 247);
   --accent: 107, 171, 144;

@@ -9,114 +9,9 @@ import SalmonWatch from "../assets/salmonwatchireland.jpg";
 import Onepercent from "../assets/1ftp_blue.png";
 import GoldenMilesCover from "../assets/GOLDEN_MILES_cover.jpg";
 import ERB from "../assets/ERB.png";
-import {
-  results2026,
-  results2025,
-  results2024,
-  results2023,
-} from "../data/results/results.js";
-
-type TimelineEntry = {
-  title: string;
-  link: string | null;
-  date: string | null;
-};
-
-const timelineByYear = {
-  "2026": results2026.results as TimelineEntry[],
-  "2025": results2025.results as TimelineEntry[],
-  "2024": results2024.results as TimelineEntry[],
-  "2023": results2023.results as TimelineEntry[],
-};
-
-const timelineYears = ["2026", "2025", "2024", "2023"] as const;
 ---
 
 <Layout title="DEFENSE DES MILIEUX AQUATIQUES">
-  <div x-data="{ selectedTab: '2026' }" class="w-full">
-    <div class="timeline-wrapper">
-      <div
-        @keydown.right.prevent="$focus.wrap().next()"
-        @keydown.left.prevent="$focus.wrap().previous()"
-        class="timeline-years overflow-x-auto"
-        role="tablist"
-        aria-label="tab options"
-      >
-        <h2 class="p-4 text-xl font-bold">Nos résultats:</h2>
-        <button
-          @click="selectedTab = '2026'"
-          :aria-selected="selectedTab === '2026'"
-          :tabindex="selectedTab === '2026' ? '0' : '-1'"
-          :class="selectedTab === '2026' ? 'text-white font-bold  border-b-2 border-white' : 'text-blue-200 font-medium  dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800 '"
-          class="h-min text-sm"
-          type="button"
-          role="tab"
-          aria-controls="tabpanelGroups">2026</button
-        >
-        <button
-          @click="selectedTab = '2025'"
-          :aria-selected="selectedTab === '2025'"
-          :tabindex="selectedTab === '2025' ? '0' : '-1'"
-          :class="selectedTab === '2025' ? 'text-white font-bold  border-b-2 border-white' : 'text-blue-200 font-medium  dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800 '"
-          class="h-min text-sm"
-          type="button"
-          role="tab"
-          aria-controls="tabpanelGroups">2025</button
-        >
-        <button
-          @click="selectedTab = '2024'"
-          :aria-selected="selectedTab === '2024'"
-          :tabindex="selectedTab === '2024' ? '0' : '-1'"
-          :class="selectedTab === '2024' ? 'text-white font-bold border-b-2 border-white' : 'text-blue-200 font-medium dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800'"
-          class="h-min text-sm"
-          type="button"
-          role="tab"
-          aria-controls="tabpanelGroups">2024</button
-        >
-        <button
-          @click="selectedTab = '2023'"
-          :aria-selected="selectedTab === '2023'"
-          :tabindex="selectedTab === '2023' ? '0' : '-1'"
-          :class="selectedTab === '2023' ? 'text-white font-bold border-b-2 border-white' : 'text-blue-200 font-medium dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800'"
-          class="h-min text-sm"
-          type="button"
-          role="tab"
-          aria-controls="tabpanelGroups">2023</button
-        >
-      </div>
-    </div>
-    <div class="hero-wrapper">
-      <div class="hero-timeline">
-        {
-          timelineYears.map((year) => (
-            <ul
-              x-show={`selectedTab === '${year}'`}
-              id="tabpanelGroups"
-              role="tabpanel"
-              aria-label={year}
-              class="jugements-list"
-            >
-              {timelineByYear[year].map((entry) => (
-                <li>
-                  {entry.link ? (
-                    <a href={entry.link} target="_blank" rel="noopener">
-                      {entry.title}
-                    </a>
-                  ) : (
-                    entry.title
-                  )}
-                  {entry.date && <span class="tag">{entry.date}</span>}
-                </li>
-              ))}
-            </ul>
-          ))
-        }
-        <p class="keep-fighting">
-          <strong>👇 Défendons les milieux aquatiques ensemble 👇</strong>
-        </p>
-      </div>
-    </div>
-  </div>
   <Hero>
     <div class="text-white mb-12 text-left text-6xl uppercase">
       <div class="font-bold">Protéger</div>
@@ -225,7 +120,9 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
     <section class="video">
       <div>
         <div class="video__summary">
-          <h3>La Rivière <span>de Dominique Marchais</span></h3>
+          <h3>
+            La Rivière <span>de Dominique Marchais</span>
+          </h3>
           <p>
             Entre Pyrénées et Atlantique coulent des rivières puissantes qu’on
             appelle les gaves. Les champs de maïs les assoiffent, les barrages
@@ -257,12 +154,15 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
         frameborder="0"
         allowfullscreen=""
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"></iframe>
+        loading="lazy"
+      ></iframe>
       <a
         href="https://www.radiofrance.fr/franceinter/podcasts/mission-poseidon"
         target="_blank"
-        rel="noopener">👉 Ecoutez la suite sur France Inter 👈</a
+        rel="noopener"
       >
+        👉 Ecoutez la suite sur France Inter 👈
+      </a>
     </section>
     <section class="podcast">
       <div class="mb-4">
@@ -371,26 +271,28 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
     </p>
     <p>
       <strong>L'association n'est pas opposée à la pêche,</strong>
-      laquelle est indispensable à des centaines de millions de personnes dans le
-      monde, car l’économie fait également partie du processus de sauvegarde et un
-      équilibre doit être trouvé entre les différents acteurs de ce milieu.
+      laquelle est indispensable à des centaines de millions de personnes dans
+      le monde, car l’économie fait également partie du processus de sauvegarde
+      et un équilibre doit être trouvé entre les différents acteurs de ce
+      milieu.
     </p>
     <p>
       Toutefois, l'association use de tous les moyens juridiques qui sont à sa
-      disposition pour <strong>atteindre des pratiques de pêche durables</strong
-      > : préserver la biodiversité aquatique en envisageant uniquement l'aspect environnemental
-      ne suffit pas, notre stratégie repose donc sur la triple condition socio-économique
-      et environnementale.
+      disposition pour{" "}
+      <strong>atteindre des pratiques de pêche durables</strong> : préserver la
+      biodiversité aquatique en envisageant uniquement l'aspect environnemental
+      ne suffit pas, notre stratégie repose donc sur la triple condition
+      socio-économique et environnementale.
     </p>
     <p>
       Aussi, DMA tente de démontrer le bien-fondé de ses propositions sous ce
       triple aspect et élaborer des stratégies gagnant-gagnant afin de
       neutraliser les pressions et les blocages qui ont permis de tisser une
-      véritable toile d'inepties. Enfin, <strong>
-        notre objectif est d'agir comme catalyseur du changement</strong
-      >. Ainsi, depuis nos débuts, en 2017, nous portons les idées sur
-      lesquelles notre organisation sans but lucratif a été fondée : la
-      sensibilisation, la protection et l'action.
+      véritable toile d'inepties. Enfin,{" "}
+      <strong>notre objectif est d'agir comme catalyseur du changement</strong>.
+      Ainsi, depuis nos débuts, en 2017, nous portons les idées sur lesquelles
+      notre organisation sans but lucratif a été fondée : la sensibilisation, la
+      protection et l'action.
     </p>
   </section>
 </Layout>
@@ -618,62 +520,6 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
     letter-spacing: 0.1ch;
     text-decoration: none;
   }
-  .hero-wrapper {
-    background-color: white;
-  }
-  .timeline-wrapper {
-    background-color: var(--dma-blue);
-  }
-  .hero-timeline {
-    max-width: var(--md-size);
-    margin: auto;
-    color: var(--dma-blue);
-    padding-top: 1rem;
-    padding-right: 1rem;
-    padding-left: 1rem;
-    padding-bottom: 2rem;
-    background-color: white;
-  }
-
-  .hero-timeline ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-  .hero-timeline ul > li {
-    margin-top: 1rem;
-    font-size: 1.1rem;
-    position: relative;
-  }
-  .hero-timeline ul > li > div {
-  }
-  .timeline-years h2 {
-    color: white;
-  }
-  .timeline-years {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    max-width: var(--md-size);
-    margin: auto;
-  }
-  .tag {
-    background-color: var(--dma-blue);
-    color: white;
-    width: fit-content;
-    height: fit-content;
-    font-size: 0.75rem;
-    font-weight: bold;
-    padding: 0.1rem 0.2rem;
-    border-radius: 3px;
-    white-space: nowrap;
-    margin-left: 0.15rem;
-  }
-  .keep-fighting {
-    text-align: center;
-    margin-top: 2rem;
-  }
 
   .podcast {
     margin-top: 2rem;
@@ -744,10 +590,4 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
     text-decoration-thickness: 4px;
   }
 
-  .jugements-list a {
-    text-decoration: none;
-  }
-  .jugements-list li:hover a {
-    text-decoration: underline;
-  }
 </style>

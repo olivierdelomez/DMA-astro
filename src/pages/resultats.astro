@@ -1,9 +1,180 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import {
+  results2026,
+  results2025,
+  results2024,
+  results2023,
+} from "../data/results/results.js";
+
+type TimelineEntry = {
+  title: string;
+  link: string | null;
+  date: string | null;
+};
+
+const timelineByYear = {
+  "2026": results2026.results as TimelineEntry[],
+  "2025": results2025.results as TimelineEntry[],
+  "2024": results2024.results as TimelineEntry[],
+  "2023": results2023.results as TimelineEntry[],
+};
+
+const timelineYears = ["2026", "2025", "2024", "2023"] as const;
 ---
 
-<Layout title="resultats">
-  <section class="container-md container-white">
-    <h1>Résultats</h1>
-  </section>
+<Layout title="Résultats">
+  <div id="timeline-dma" x-data="{ selectedTab: '2026' }" class="w-full">
+    <div class="timeline-wrapper">
+      <div
+        @keydown.right.prevent="$focus.wrap().next()"
+        @keydown.left.prevent="$focus.wrap().previous()"
+        class="timeline-years overflow-x-auto"
+        role="tablist"
+        aria-label="tab options"
+      >
+        <h2 class="p-4 text-xl font-bold">Nos résultats:</h2>
+        <button
+          @click="selectedTab = '2026'"
+          :aria-selected="selectedTab === '2026'"
+          :tabindex="selectedTab === '2026' ? '0' : '-1'"
+          :class="selectedTab === '2026' ? 'text-white font-bold  border-b-2 border-white' : 'text-blue-200 font-medium  dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800 '"
+          class="h-min text-sm"
+          type="button"
+          role="tab"
+          aria-controls="tabpanelGroups"
+        >
+          2026
+        </button>
+        <button
+          @click="selectedTab = '2025'"
+          :aria-selected="selectedTab === '2025'"
+          :tabindex="selectedTab === '2025' ? '0' : '-1'"
+          :class="selectedTab === '2025' ? 'text-white font-bold  border-b-2 border-white' : 'text-blue-200 font-medium  dark:hover:border-b-neutral-300  hover:border-b-2 hover:border-b-neutral-800 '"
+          class="h-min text-sm"
+          type="button"
+          role="tab"
+          aria-controls="tabpanelGroups"
+        >
+          2025
+        </button>
+        <button
+          @click="selectedTab = '2024'"
+          :aria-selected="selectedTab === '2024'"
+          :tabindex="selectedTab === '2024' ? '0' : '-1'"
+          :class="selectedTab === '2024' ? 'text-white font-bold border-b-2 border-white' : 'text-blue-200 font-medium dark:hover:border-b-neutral-300 hover:border-b-2 hover:border-b-neutral-800'"
+          class="h-min text-sm"
+          type="button"
+          role="tab"
+          aria-controls="tabpanelGroups"
+        >
+          2024
+        </button>
+        <button
+          @click="selectedTab = '2023'"
+          :aria-selected="selectedTab === '2023'"
+          :tabindex="selectedTab === '2023' ? '0' : '-1'"
+          :class="selectedTab === '2023' ? 'text-white font-bold border-b-2 border-white' : 'text-blue-200 font-medium dark:hover:border-b-neutral-300 hover:border-b-2 hover:border-b-neutral-800'"
+          class="h-min text-sm"
+          type="button"
+          role="tab"
+          aria-controls="tabpanelGroups"
+        >
+          2023
+        </button>
+      </div>
+    </div>
+    <div class="hero-wrapper">
+      <div class="hero-timeline">
+        {timelineYears.map((year) => (
+          <ul
+            x-show={`selectedTab === '${year}'`}
+            id="tabpanelGroups"
+            role="tabpanel"
+            aria-label={year}
+            class="jugements-list"
+          >
+            {timelineByYear[year].map((entry) => (
+              <li>
+                {entry.link ? (
+                  <a href={entry.link} target="_blank" rel="noopener">
+                    {entry.title}
+                  </a>
+                ) : (
+                  entry.title
+                )}
+                {entry.date && <span class="tag">{entry.date}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+        <p class="keep-fighting">
+          <strong>👇 Défendons les milieux aquatiques ensemble 👇</strong>
+        </p>
+      </div>
+    </div>
+  </div>
 </Layout>
+
+<style>
+  .hero-wrapper {
+    background-color: white;
+  }
+  .timeline-wrapper {
+    background-color: var(--dma-blue);
+  }
+  .hero-timeline {
+    max-width: var(--md-size);
+    margin: auto;
+    color: var(--dma-blue);
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    padding-bottom: 2rem;
+    background-color: white;
+  }
+
+  .hero-timeline ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  .hero-timeline ul > li {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    position: relative;
+  }
+  .timeline-years h2 {
+    color: white;
+  }
+  .timeline-years {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--md-size);
+    margin: auto;
+  }
+  .tag {
+    background-color: var(--dma-blue);
+    color: white;
+    width: fit-content;
+    height: fit-content;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 0.1rem 0.2rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    margin-left: 0.15rem;
+  }
+  .keep-fighting {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .jugements-list a {
+    text-decoration: none;
+  }
+  .jugements-list li:hover a {
+    text-decoration: underline;
+  }
+</style>

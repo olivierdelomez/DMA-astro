@@ -1,8 +1,7 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: olivierdelomez/DMA-astro
   branch: main
-
-local_backend: true
 
 media_folder: 'public/images/uploads' # Folder where user uploaded files should go
 public_folder: '/images/uploads'
