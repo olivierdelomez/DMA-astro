@@ -4,6 +4,7 @@ import Card from "../components/Card.astro";
 import Hero from "../components/Hero.astro";
 import Youtube from "../components/Youtube.astro";
 import PatagoniaLogo from "../assets/patagonia.png";
+import NCAEnvironnement from "../assets/nca-environnement-768x353.jpg";
 import SalmonWatch from "../assets/salmonwatchireland.jpg";
 import Onepercent from "../assets/1ftp_blue.png";
 import GoldenMilesCover from "../assets/GOLDEN_MILES_cover.jpg";
@@ -267,6 +268,9 @@ const timelineYears = ["2026", "2025", "2024", "2023"] as const;
       <div class="mb-4">
         <h3>Partenaires</h3>
         <div class="flex justify-center items-center gap-4 mt-4">
+          <a href="https://nca.fr/">
+            <img alt={"NCA Environnement"} width={220} src={NCAEnvironnement.src} />
+          </a>
           <a href="https://www.patagoniaworks.com/#index">
             <img alt={"Patagonia"} width={220} src={PatagoniaLogo.src} />
           </a>
